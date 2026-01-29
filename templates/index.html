@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NAAC & NBA Dashboard</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>NAAC & NBA</h2>
+    <a class="active" href="index.html">Dashboard</a>
+    <a href="departments.html">Departments</a>
+    <a href="faculty.html">Faculty</a>
+    <a href="students.html">Students</a>
+    <a href="courses.html">Courses</a>
+    <a href="copo.html">CO-PO Mapping</a>
+    <a href="reports.html">Reports</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <h1>Welcome to the Dashboard</h1>
+
+    <div class="card-grid">
+        <a href="/departments" class="card">Departments</a>
+        <a href="/faculty" class="card">Faculty</a>
+        <a href="/students" class="card">Students</a>
+        <a href="/courses" class="card">Courses</a>
+        <a href="/reports" class="card">Reports</a>
+    </div>
+
+    <!-- Summary -->
+    <h2>Dashboard Summary</h2>
+    <div class="summary">
+      <div class="box">Total Departments: 5</div>
+      <div class="box">Faculty: 30</div>
+      <div class="box">Students: 560</div>
+      <div class="box">Courses: 40</div>
+    </div>
+
+    <!-- Tables -->
+    <div class="tables">
+
+      <div>
+        <h3>Student Records</h3>
+        <table>
+          <tr><th>Name</th><th>Roll</th><th>Dept</th><th>Year</th></tr>
+          <tr><td>Rahul</td><td>CS101</td><td>CSE</td><td>3rd</td></tr>
+          <tr><td>Anjana</td><td>MBA201</td><td>MBA</td><td>1st</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <h3>Department List</h3>
+        <table>
+          <tr><th>Department</th><th>Faculty</th><th>Manage</th></tr>
+          <tr><td>CSE</td><td>10</td><td><button>Manage</button></td></tr>
+          <tr><td>ECE</td><td>8</td><td><button>Manage</button></td></tr>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

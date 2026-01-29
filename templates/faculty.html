@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Faculty</h1>
+
+<button class="add-btn" onclick="document.getElementById('addForm').style.display='block'">Add Faculty</button>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Qualification</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+        {% for fac in faculty %}
+        <tr>
+            <td>{{ fac.id }}</td>
+            <td>{{ fac.name }}</td>
+            <td>{{ fac.qualification }}</td>
+            <td>{{ fac.department }}</td>
+            <td>
+                <form style="display:inline;" action="{{ url_for('edit_faculty', id=fac.id) }}" method="POST">
+                    <input type="text" name="name" value="{{ fac.name }}" required>
+                    <input type="text" name="qualification" value="{{ fac.qualification }}">
+                    <input type="text" name="department" value="{{ fac.department }}">
+                    <button type="submit" class="edit-btn">Edit</button>
+                </form>
+                <a href="{{ url_for('delete_faculty', id=fac.id) }}" class="delete-btn" onclick="return confirm('Delete this faculty?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- Add Form -->
+<div id="addForm" style="display:none;">
+    <form action="{{ url_for('add_faculty') }}" method="POST">
+        <h3>Add Faculty</h3>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="qualification" placeholder="Qualification">
+        <input type="text" name="department" placeholder="Department">
+        <button type="submit" class="add-btn">Add</button>
+        <button type="button" onclick="document.getElementById('addForm').style.display='none'" class="delete-btn">Cancel</button>
+    </form>
+</div>
+{% endblock %}

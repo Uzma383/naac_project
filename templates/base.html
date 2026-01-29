@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAAC & NBA Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>NAAC & NBA</h2>
+        <a href="{{ url_for('dashboard') }}" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('departments_page') }}" class="{% if '/departments' in request.path %}active{% endif %}">Departments</a>
+        <a href="{{ url_for('faculty_page') }}" class="{% if '/faculty' in request.path %}active{% endif %}">Faculty</a>
+        <a href="{{ url_for('students_page') }}" class="{% if '/students' in request.path %}active{% endif %}">Students</a>
+        <a href="{{ url_for('courses_page') }}" class="{% if '/courses' in request.path %}active{% endif %}">Courses</a>
+        <a href="{{ url_for('reports_page') }}" class="{% if '/reports' in request.path %}active{% endif %}">Reports</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

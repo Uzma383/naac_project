@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to the Dashboard</h1>
+
+<!-- Quick Navigation Cards -->
+<div class="card-grid">
+    <a href="{{ url_for('departments_page') }}" class="card">Departments</a>
+    <a href="{{ url_for('faculty_page') }}" class="card">Faculty</a>
+    <a href="{{ url_for('students_page') }}" class="card">Students</a>
+    <a href="{{ url_for('courses_page') }}" class="card">Courses</a>
+    <a href="{{ url_for('reports_page') }}" class="card">Reports</a>
+</div>
+
+<div class="card-grid">
+    <div class="summary-card">
+        Total Departments: {{ total_departments }}
+        <span>All active departments</span>
+    </div>
+    <div class="summary-card">
+        Faculty: {{ total_faculty }}
+        <span>Total faculty members</span>
+    </div>
+    <div class="summary-card">
+        Students: {{ total_students }}
+        <span>Enrolled students</span>
+    </div>
+    <div class="summary-card">
+        Courses: {{ total_courses }}
+        <span>All available courses</span>
+    </div>
+</div>
+
+
+
+<!-- Department Summary Table -->
+<!-- <div class="table-container">
+    <h2>Department Summary</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Program</th>
+                <th>Faculty Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept, program, faculty_count in dept_summary %}
+            <tr>
+                <td>{{ dept }}</td>
+                <td>{{ program }}</td>
+                <td>{{ faculty_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} -->
